@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - AgentIA</title>
+  <link rel="stylesheet" href="admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="admin-header">
+    <div class="logo">
+      <div class="logo-icon">A</div>
+      <h1>Painel do Assistente</h1>
+    </div>
+    <p>Personalize seu agente de IA sem mexer em código.</p>
+  </header>
+
+  <main class="admin-container">
+    <div class="config-col">
+      <section class="card">
+        <h3>🤖 Identidade</h3>
+        <div class="form-group">
+          <label>Nome do Assistente</label>
+          <input type="text" id="botName" placeholder="Ex: Assistente da Loja">
+        </div>
+        <div class="form-group">
+          <label>Cor Principal</label>
+          <div class="color-picker-wrapper">
+            <input type="color" id="primaryColor">
+            <input type="text" id="primaryColorHex" placeholder="#2563EB">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Mensagem de Boas-vindas</label>
+          <input type="text" id="greeting" placeholder="Ex: Olá! Como posso ajudar?">
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>🏪 Contexto do Negócio</h3>
+        <div class="form-group">
+          <label>Sobre sua Empresa</label>
+          <p class="field-hint">Liste horários, preços, produtos e políticas aqui.</p>
+          <textarea id="businessContext" rows="6" placeholder="Ex: Somos uma pizzaria..."></textarea>
+        </div>
+        <div class="form-group">
+          <label>Resposta de Backup (Fallback)</label>
+          <input type="text" id="fallback" placeholder="Ex: Não sei, fale com um humano no WhatsApp.">
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>🧠 Inteligência</h3>
+        <div class="mode-toggle">
+          <button class="mode-btn active" data-mode="cloud">☁️ Nuvem</button>
+          <button class="mode-btn" data-mode="local">💻 Local</button>
+        </div>
+
+        <div id="cloud-settings">
+          <div class="form-group">
+            <label>Provedor</label>
+            <select id="cloudProvider">
+              <option value="groq">Groq (Rápido e Grátis)</option>
+              <option value="openai">OpenAI (GPT-4o mini)</option>
+              <option value="gemini">Google Gemini</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Chave de API</label>
+            <input type="password" id="apiKey" placeholder="Cole sua chave aqui">
+            <a href="https://console.groq.com/keys" target="_blank" class="help-link">Onde pego minha chave?</a>
+          </div>
+        </div>
+
+        <div id="local-settings" style="display:none;">
+          <p class="mode-info">O modo local usa a placa de vídeo (GPU) do visitante. Recomendado para máxima privacidade.</p>
+          <div class="form-group">
+            <label>Modelo</label>
+            <select id="localModel">
+              <option value="Phi-3-mini-4k-instruct-q4f16_1-MLC">Phi-3 Mini (Rápido)</option>
+              <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama 3.2 1B (Equilibrado)</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <button id="saveBtn" class="primary-btn">💾 Salvar e Baixar config.json</button>
+    </div>
+
+    <div class="preview-col">
+      <div class="sticky-preview">
+        <h3>👁️ Preview ao Vivo</h3>
+        <div class="preview-browser">
+          <div class="browser-header">
+            <div class="dots"><span></span><span></span><span></span></div>
+            <div class="url">seusite.com.br</div>
+          </div>
+          <div class="browser-body">
+            <div class="dummy-text">
+              <div class="line"></div><div class="line"></div><div class="line w-50"></div>
+            </div>
+            
+            <!-- Live Widget Preview -->
+            <div id="p-widget" class="p-widget">
+              <div id="p-chat-box" class="p-chat-box">
+                <div id="p-header" class="p-header">Assistente</div>
+                <div class="p-messages">
+                  <div id="p-greeting" class="p-msg">Olá! Como posso ajudar?</div>
+                </div>
+              </div>
+              <div id="p-btn" class="p-btn">💬</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="admin.js"></script>
+</body>
+</html>

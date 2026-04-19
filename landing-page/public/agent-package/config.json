@@ -1,0 +1,18 @@
+{
+  "botName": "Assistente da Loja",
+  "primaryColor": "#2563EB",
+  "language": "pt-BR",
+  "greeting": "Olá! Como posso ajudar?",
+  "mode": "cloud",
+  "cloud": {
+    "provider": "groq",
+    "apiKey": "COLE_SUA_CHAVE_AQUI",
+    "model": "llama-3.1-8b-instant"
+  },
+  "local": {
+    "model": "Phi-3-mini-4k-instruct-q4f16_1-MLC",
+    "enabled": false
+  },
+  "businessContext": "Escreva aqui tudo sobre o seu negócio. Horários, preços, promoções, endereço, formas de pagamento. Quanto mais detalhes, melhor eu respondo!",
+  "fallback": "Não tenho essa informação no momento, mas você pode entrar em contato conosco pelo WhatsApp oficial!"
+}
