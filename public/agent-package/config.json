@@ -1,9 +1,9 @@
 {
-  "botName": "Assistente da Loja",
+  "botName": "Assistente Mórfico",
   "primaryColor": "#2563EB",
   "language": "pt-BR",
-  "greeting": "Olá! Como posso ajudar?",
-  "mode": "cloud",
+  "greeting": "Olá! Estou pronto para ajudar e rodo 100% no seu navegador de forma privada.",
+  "mode": "local",
   "cloud": {
     "provider": "groq",
     "apiKey": "COLE_SUA_CHAVE_AQUI",
@@ -11,8 +11,8 @@
   },
   "local": {
     "model": "Phi-3-mini-4k-instruct-q4f16_1-MLC",
-    "enabled": false
+    "enabled": true
   },
-  "businessContext": "Escreva aqui tudo sobre o seu negócio. Horários, preços, promoções, endereço, formas de pagamento. Quanto mais detalhes, melhor eu respondo!",
-  "fallback": "Não tenho essa informação no momento, mas você pode entrar em contato conosco pelo WhatsApp oficial!"
+  "businessContext": "Você é o Morpheu. Responda apenas com texto, seja curto e direto. Tire as dúvidas do usuário.",
+  "fallback": "Não tenho essa informação no momento ou seu navegador não suporta IA local (WebGPU)."
 }
